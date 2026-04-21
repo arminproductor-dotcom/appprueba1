@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard NotebookLM 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .workflow {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px 0;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        .collapsible {
+            background-color: #eee;
+            color: #444;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .active, .collapsible:hover {
+            background-color: #ddd;
+        }
+
+        .content {
+            padding: 0 18px;
+            display: none;
+            overflow: hidden;
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 0 0 8px 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>NotebookLM: Conversor de Conocimiento</h1>
+        <p>Guía Maestra para la Gestión de Información en 2026</p>
+    </header>
+
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Fuentes (Izquierda)</h3>
+            <p>El corazón del sistema. Admite PDFs, YouTube, Drive, Audios y Texto plano. Sin buenas fuentes, la IA no tiene valor.</p>
+        </div>
+        <div class="card">
+            <h3>Chat (Centro)</h3>
+            <p>Interacción directa. Permite filtrar fuentes específicas y configurar roles personalizados para respuestas precisas.</p>
+        </div>
+        <div class="card">
+            <h3>Estudio (Derecha)</h3>
+            <p>Donde ocurre la magia. Convierte datos brutos en entregables: informes, presentaciones, mapas y podcasts.</p>
+        </div>
+    </div>
+
+    <h2>Estructura del Estudio (Niveles de Valor)</h2>
+    
+    <button class="collapsible">Nivel 1: Herramientas Estrella (Indispensables)</button>
+    <div class="content">
+        <ul>
+            <li><strong>Informes:</strong> Documentos estructurados (guías de estudio, planes estratégicos).</li>
+            <li><strong>Presentaciones:</strong> Diapositivas visuales generadas con Gemini (editables por IA).</li>
+            <li><strong>Infografías:</strong> Resúmenes visuales de alto impacto listos para compartir.</li>
+        </ul>
+    </div>
+
+    <button class="collapsible">Nivel 2: Herramientas de Apoyo</button>
+    <div class="content">
+        <ul>
+            <li><strong>Mapas Mentales:</strong> Vista panorámica interactiva del contenido.</li>
+            <li><strong>Cuestionarios y Flashcards:</strong> Ideal para estudiantes y memorización de conceptos.</li>
+            <li><strong>Audio/Video Resúmenes:</strong> Podcasts de dos voces y presentaciones locutadas.</li>
+        </ul>
+    </div>
+
+    <button class="collapsible">Nivel 3: Complementos</button>
+    <div class="content">
+        <p><strong>Tablas de datos:</strong> Cruce de información técnica entre múltiples fuentes para ahorrar tiempo de organización.</p>
+    </div>
+
+    <h2>Pruebas de Calidad (Prons de Seguridad)</h2>
+    <p>Antes de trabajar, aplica estos tres filtros a tus fuentes:</p>
+    <table>
+        <tr>
+            <th>Filtro</th>
+            <th>Objetivo</th>
+        </tr>
+        <tr>
+            <td><strong>Contradicciones</strong></td>
+            <td>Identifica puntos donde las fuentes no coinciden.</td>
+        </tr>
+        <tr>
+            <td><strong>Vacíos</strong></td>
+            <td>Detecta qué temas importantes faltan o están poco cubiertos.</td>
+        </tr>
+        <tr>
+            <td><strong>Puntos de vista</strong></td>
+            <td>Encuentra opiniones alternativas no representadas.</td>
+        </tr>
+    </table>
+</div>
+
+<script>
+    var coll = document.getElementsByClassName("collapsible");
+    for (var i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

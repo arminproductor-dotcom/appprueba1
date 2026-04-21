@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Dominando NotebookLM</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #22c55e;
+            --error: #ef4444;
+            --bg: #f1f5f9;
+        }
+
+        body {
+            font-family: sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .question-card { display: none; }
+        .question-card.active { display: block; }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        button.option {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button.option:hover { background: #f8fafc; border-color: var(--primary); }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            font-size: 0.9em;
+        }
+
+        .hint-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.8em;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #score-screen { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <div id="quiz-flow">
+        <div id="question-area"></div>
+        <div class="controls">
+            <button class="hint-btn" onclick="showHint()">Ver Pista</button>
+            <button id="next-btn" style="display:none;" onclick="nextQuestion()">Siguiente</button>
+        </div>
+    </div>
+
+    <div id="score-screen">
+        <h2>¡Quiz Terminado!</h2>
+        <p>Tu puntuación es: <span id="final-score"></span> / 10</p>
+        <button onclick="location.reload()">Reiniciar</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            q: "¿Cuál es el concepto clave que define a NotebookLM según el autor?",
+            a: ["Conversor de conocimiento", "Chatbot de internet", "Buscador de PDFs", "Generador de imágenes"],
+            correct: 0,
+            hint: "El autor menciona que le das información en bruto y te la devuelve en algo útil."
+        },
+        {
+            q: "¿En qué sección de la interfaz se suben los documentos y enlaces?",
+            a: ["Izquierda (Fuentes)", "Centro (Chat)", "Derecha (Estudio)", "Ajustes"],
+            correct: 0,
+            hint: "Es el lugar donde vive todo lo importante antes de procesar."
+        },
+        {
+            q: "¿Qué función permite crear diapositivas visuales?",
+            a: ["Presentaciones", "Informes", "Flashcards", "Mapas Mentales"],
+            correct: 0,
+            hint: "Usa el modelo Gemini para generar imágenes por diapositiva."
+        },
+        {
+            q: "¿Cuál es el beneficio principal de las citas en las respuestas?",
+            a: ["Verificabilidad", "Estética", "Velocidad", "Traducción"],
+            correct: 0,
+            hint: "Permite ir a la fuente exacta para validar si la IA inventa cosas."
+        },
+        {
+            q: "¿Qué nivel de importancia tienen los Mapas Mentales?",
+            a: ["Nivel 2 (Herramienta útil)", "Nivel 1 (Clave)", "Nivel 3 (Secundaria)", "No existen"],
+            correct: 0,
+            hint: "Son útiles para orientarse rápido pero no imprescindibles."
+        },
+        {
+            q: "¿Para qué sirve el primer 'pron' de seguridad sugerido?",
+            a: ["Detectar contradicciones", "Buscar en Google", "Crear audios", "Traducir textos"],
+            correct: 0,
+            hint: "Analiza si las fuentes dicen cosas opuestas entre sí."
+        },
+        {
+            q: "¿Cómo se generan las diapositivas en NotebookLM?",
+            a: ["Como imágenes completas", "Como texto editable", "Como archivos de Word", "Como videos MP4"],
+            correct: 0,
+            hint: "Se utiliza el modelo de nano banana de Gemini."
+        },
+        {
+            q: "¿Qué ventaja tiene conectar NotebookLM con Gemini?",
+            a: ["Crear Gemas (asistentes)", "Hackear archivos", "Aumentar el almacenamiento", "No tiene ventajas"],
+            correct: 0,
+            hint: "Permite tener un asistente especializado con todo el contexto del cuaderno."
+        },
+        {
+            q: "¿Qué tipo de resumen crea una conversación entre dos voces?",
+            a: ["Audio (Podcast)", "Tabla de datos", "Infografía", "Guía de estudio"],
+            correct: 0,
+            hint: "Se puede configurar como un debate o crítica."
+        },
+        {
+            q: "¿Para qué NO es recomendable usar NotebookLM?",
+            a: ["Cosas creativas desde cero", "Resumir documentos", "Organizar información", "Estudiar oposiciones"],
+            correct: 0,
+            hint: "Para programar o escribir desde cero siguen siendo mejor ChatGPT o Claude."
+        }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function initQuiz() {
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const data = quizData[currentIdx];
+        const options = [...data.a];
+        // Mezclar opciones
+        const shuffledOptions = options.sort(() => Math.random() - 0.5);
+        
+        let html = `<h3>Pregunta ${currentIdx + 1}/10</h3>
+                    <p>${data.q}</p>
+                    <div class="options-container">`;
+        
+        shuffledOptions.forEach(opt => {
+            html += `<button class="option" onclick="checkAnswer(this, '${opt}')">${opt}</button>`;
+        });
+        
+        html += `</div><div id="feedback-area" class="feedback"></div>`;
+        document.getElementById('question-area').innerHTML = html;
+        document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function checkAnswer(btn, selected) {
+        const data = quizData[currentIdx];
+        const correctText = data.a[data.correct];
+        const feedback = document.getElementById('feedback-area');
+        
+        const allButtons = document.querySelectorAll('.option');
+        allButtons.forEach(b => b.disabled = true);
+
+        if (selected === correctText) {
+            btn.style.background = 'var(--success)';
+            btn.style.color = 'white';
+            feedback.style.display = 'block';
+            feedback.innerHTML = "<strong>¡Correcto!</strong>";
+            feedback.style.color = 'green';
+            score++;
+        } else {
+            btn.style.background = 'var(--error)';
+            btn.style.color = 'white';
+            feedback.style.display = 'block';
+            feedback.innerHTML = `<strong>Incorrecto.</strong> La respuesta correcta era: ${correctText}.`;
+            feedback.style.color = 'red';
+        }
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function showHint() {
+        alert(quizData[currentIdx].hint);
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if (currentIdx < quizData.length) {
+            showQuestion();
+        } else {
+            showScore();
+        }
+    }
+
+    function showScore() {
+        document.getElementById('quiz-flow').style.display = 'none';
+        document.getElementById('score-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = score;
+    }
+
+    initQuiz();
+</script>
+
+</body>
+</html>

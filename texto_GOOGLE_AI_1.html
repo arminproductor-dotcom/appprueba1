@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard: Google AI Studio Expert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4285f4;
+            --secondary: #34a853;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --accent: #fbbc05;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            display: flex;
+        }
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--dark);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 2rem 1rem;
+        }
+        .sidebar h2 { color: var(--primary); font-size: 1.2rem; }
+        
+        /* Main Content */
+        .main {
+            margin-left: 300px;
+            padding: 2rem;
+            width: calc(100% - 340px);
+        }
+        .header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover { transform: translateY(-5px); border-left: 5px solid var(--primary); }
+        .card h3 { margin-top: 0; color: var(--primary); }
+        
+        /* Parameter Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: var(--primary); color: white; }
+
+        /* Accordion */
+        .accordion {
+            background: #eee;
+            color: #444;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+            transition: 0.4s;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        .panel {
+            padding: 0 18px;
+            display: none;
+            background-color: white;
+            overflow: hidden;
+            border-left: 3px solid var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Google AI Studio</h2>
+    <p>De Principiante a Experto</p>
+    <hr style="opacity: 0.2">
+    <nav>
+        <p>📊 Configuración</p>
+        <p>🤖 Agentes Especializados</p>
+        <p>🎨 Generación de Media</p>
+        <p>🛠️ Build Apps</p>
+    </nav>
+</div>
+
+<div class="main">
+    <div class="header">
+        <h1>Resumen Ejecutivo: El Taller de IA</h1>
+        <p>Google AI Studio no es solo un chat, es un <strong>taller</strong> para crear aplicaciones y conectar con herramientas de terceros. [cite: 18, 601]</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Modelos Gemini</h3>
+            <p><strong>Pro:</strong> Para tareas complejas y razonamiento profundo. [cite: 55, 638]</p>
+            <p><strong>Flash:</strong> Optimizado para velocidad y bajo coste. [cite: 56, 639]</p>
+        </div>
+        <div class="card">
+            <h3>Técnicas de Prompting</h3>
+            <p>• <strong>Few-Shot:</strong> Enseñar con ejemplos. [cite: 194, 777]</p>
+            <p>• <strong>Chain of Thought:</strong> Pensar paso a paso. [cite: 221, 804]</p>
+        </div>
+        <div class="card">
+            <h3>Herramientas Avanzadas</h3>
+            <p><strong>Stream:</strong> Ojos para la IA (Webcam y pantalla). [cite: 36, 619]</p>
+            <p><strong>Grounding:</strong> Búsqueda en Google en tiempo real. [cite: 78, 661]</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top: 3rem;">Control de Variables (El Cerebro)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Parámetro</th>
+                <th>Función</th>
+                <th>Efecto (0 a 2)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Temperatura</strong></td>
+                <td>Capacidad creativa [cite: 61, 644]</td>
+                <td>0: Estricto (Código) | 2: Creativo (Marketing) [cite: 63, 646]</td>
+            </tr>
+            <tr>
+                <td><strong>Top P</strong></td>
+                <td>Probabilidad de palabras [cite: 98, 681]</td>
+                <td>Bajo: Previsible | Alto: Locura creativa [cite: 100, 683]</td>
+            </tr>
+            <tr>
+                <td><strong>Thinking Budget</strong></td>
+                <td>Tiempo de reflexión [cite: 285, 868]</td>
+                <td>A mayor tiempo, respuestas más detalladas. [cite: 295, 878]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 style="margin-top: 3rem;">Casos de Uso Prácticos</h2>
+    <button class="accordion">Atención al Cliente (Pepe Mascotas)</button>
+    <div class="panel">
+        <p>Uso de <em>System Instructions</em> para dar personalidad y reglas estrictas (ej. no devoluciones de juguetes mordidos). [cite: 146, 729]</p>
+    </div>
+
+    <button class="accordion">SEO Técnico</button>
+    <div class="panel">
+        <p>Agente configurado con Temperatura 0 para analizar densidad de palabras clave y estructura de títulos en tablas Markdown. [cite: 376, 959]</p>
+    </div>
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            panel.style.display = (panel.style.display === "block") ? "none" : "block";
+        });
+    }
+</script>
+
+</body>
+</html>

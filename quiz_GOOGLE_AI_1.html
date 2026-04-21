@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Interactivo: Google AI Studio</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #eceff1; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #quiz-container { background: white; width: 500px; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; }
+        .question { display: none; }
+        .question.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        h2 { color: #1a73e8; font-size: 1.2rem; }
+        .options-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #dadce0; border-radius: 8px; background: white; cursor: pointer; text-align: left; transition: 0.3s; }
+        .options-btn:hover { background: #f1f3f4; }
+        .feedback { margin-top: 15px; padding: 10px; border-radius: 8px; display: none; font-size: 0.9rem; }
+        .correct { background: #e6f4ea; color: #1e8e3e; border: 1px solid #1e8e3e; }
+        .incorrect { background: #fce8e6; color: #d93025; border: 1px solid #d93025; }
+        .pista-txt { font-style: italic; color: #666; font-size: 0.8rem; margin-top: 10px; display: none; }
+        #score-screen { display: none; text-align: center; }
+        .nav-btns { margin-top: 20px; display: flex; justify-content: space-between; }
+        button#next-btn { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; display: none; }
+        button#hint-btn { background: #fbbc05; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <div id="quiz-content">
+        </div>
+    <div class="nav-btns">
+        <button id="hint-btn" onclick="showHint()">💡 Pista</button>
+        <button id="next-btn" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+    <div id="score-screen">
+        <h1>¡Completado!</h1>
+        <p id="final-score"></p>
+        <button onclick="location.reload()" style="padding:10px; cursor:pointer;">Reiniciar</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "¿Cuál es la principal diferencia entre Google AI Studio y ChatGPT según el curso?",
+            options: ["Studio es un taller para crear aplicaciones", "ChatGPT es más rápido", "Studio solo sirve para programadores", "No hay diferencia"],
+            correct: 0,
+            hint: "Piensa en el concepto de 'taller' frente a 'especialista'. [cite: 18, 601]",
+            exp: "Google AI Studio es como un taller para crear tus propias aplicaciones e integrarlas con terceros. [cite: 18, 601]"
+        },
+        {
+            q: "¿Qué parámetro controla la creatividad de la IA?",
+            options: ["Top P", "Temperatura", "Thinking Mode", "Output Length"],
+            correct: 1,
+            hint: "Se mide de 0 a 2. [cite: 61, 644]",
+            exp: "La temperatura es la capacidad que tiene la IA de ser creativa. [cite: 61, 644]"
+        },
+        {
+            q: "Si necesitas escribir código sin errores, ¿qué temperatura deberías usar?",
+            options: ["2.0", "1.0", "0", "0.5"],
+            correct: 2,
+            hint: "Buscas el nivel menos creativo y más estricto. [cite: 64, 647]",
+            exp: "Para escribir código no queremos que sea creativa, lo pondríamos en cero. [cite: 64, 647]"
+        },
+        {
+            q: "¿Para qué sirve el 'Stop Sequence' (ej. ###)?",
+            options: ["Para pausar el video", "Para ahorrar tokens cortando la respuesta", "Para cambiar de modelo", "Para aumentar el presupuesto"],
+            correct: 1,
+            hint: "Sirve como un stopper para que la IA deje de hablar. [cite: 90, 673]",
+            exp: "Sirve para que la IA pare de hablar en cierto carácter y así ahorrar tokens. [cite: 91, 674]"
+        },
+        {
+            q: "¿Qué función permite a Gemini 'ver' tu pantalla en tiempo real?",
+            options: ["Grounding", "Few-shot", "Stream (Compartir pantalla)", "Build Apps"],
+            correct: 2,
+            hint: "Es parte del módulo que permite usar micrófono y webcam. [cite: 36, 619]",
+            exp: "La función de compartir pantalla permite a la IA ver lo que haces para ayudarte. [cite: 316, 899]"
+        },
+        {
+            q: "¿Cuál es el modelo más potente y capaz para tareas complejas?",
+            options: ["Gemini 1.5 Flash", "Gemini 1.5 Flash Light", "Gemini 2.5 Pro", "Nano Banana"],
+            correct: 2,
+            hint: "Se usa cuando necesitas razonamiento profundo. [cite: 55, 638]",
+            exp: "Mientras más complejo sea lo que necesitemos, necesitaremos el modelo Pro. [cite: 55, 638]"
+        },
+        {
+            q: "¿Qué técnica consiste en enseñar a la IA mediante ejemplos?",
+            options: ["Chain of Thought", "Few-shot Prompting", "Grounding", "Thinking Budget"],
+            correct: 1,
+            hint: "Su nombre significa 'pocos intentos'. [cite: 194, 777]",
+            exp: "Few-shot prompting es básicamente enseñar con ejemplos. [cite: 194, 777]"
+        },
+        {
+            q: "¿Para qué sirve el 'Grounding with Google Search'?",
+            options: ["Para generar imágenes", "Para obtener información actualizada en tiempo real", "Para traducir textos", "Para subir archivos PDF"],
+            correct: 1,
+            hint: "Se conecta directamente con el buscador de Google. [cite: 78, 661]",
+            exp: "Se conecta con Google y puede hacer una búsqueda en tiempo real para datos actualizados. [cite: 78, 661]"
+        },
+        {
+            q: "¿Qué ocurre si subes la Temperatura y el Top P al máximo a la vez?",
+            options: ["La IA se apaga", "La respuesta puede perder el sentido", "Ahorras dinero", "El código sale perfecto"],
+            correct: 1,
+            hint: "Es demasiada 'locura' combinada. [cite: 281, 864]",
+            exp: "No se recomienda subir ambas al máximo porque la respuesta puede perder el sentido. [cite: 281, 864]"
+        },
+        {
+            q: "¿Qué es 'Thinking Mode'?",
+            options: ["Un modo para dormir", "Tiempo de reflexión antes de responder", "Un generador de música", "Un filtro de seguridad"],
+            correct: 1,
+            hint: "Determina cuánto presupuesto de tiempo le das para pensar. [cite: 70, 653]",
+            exp: "Es cuánto tiempo le dejamos que reflexione antes de soltar la respuesta. [cite: 70, 653]"
+        }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const quizContent = document.getElementById('quiz-content');
+        const qData = questions[currentQ];
+        
+        // Aleatorizar opciones
+        let optionsIdx = qData.options.map((_, i) => i);
+        optionsIdx.sort(() => Math.random() - 0.5);
+
+        quizContent.innerHTML = `
+            <div class="question active">
+                <p>Pregunta ${currentQ + 1} de ${questions.length}</p>
+                <h2>${qData.q}</h2>
+                <div id="options">
+                    ${optionsIdx.map(idx => `
+                        <button class="options-btn" onclick="checkAnswer(${idx}, this)">${qData.options[idx]}</button>
+                    `).join('')}
+                </div>
+                <p id="pista" class="pista-txt">${qData.hint}</p>
+                <div id="feedback" class="feedback"></div>
+            </div>
+        `;
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('hint-btn').style.display = 'block';
+    }
+
+    function checkAnswer(idx, btn) {
+        const qData = questions[currentQ];
+        const feedback = document.getElementById('feedback');
+        const allBtns = document.querySelectorAll('.options-btn');
+        
+        allBtns.forEach(b => b.disabled = true);
+        feedback.style.display = 'block';
+
+        if(idx === qData.correct) {
+            score++;
+            btn.style.background = "#e6f4ea";
+            feedback.innerHTML = "<strong>¡Correcto!</strong> " + qData.exp;
+            feedback.className = "feedback correct";
+        } else {
+            btn.style.background = "#fce8e6";
+            feedback.innerHTML = "<strong>Incorrecto.</strong> La respuesta correcta era: " + qData.options[qData.correct] + ". " + qData.exp;
+            feedback.className = "feedback incorrect";
+        }
+        document.getElementById('next-btn').style.display = 'block';
+        document.getElementById('hint-btn').style.display = 'none';
+    }
+
+    function showHint() {
+        document.getElementById('pista').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQ++;
+        if(currentQ < questions.length) {
+            loadQuestion();
+        } else {
+            showScore();
+        }
+    }
+
+    function showScore() {
+        document.getElementById('quiz-content').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('hint-btn').style.display = 'none';
+        document.getElementById('score-screen').style.display = 'block';
+        document.getElementById('final-score').innerHTML = `Has acertado ${score} de ${questions.length} preguntas.`;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
