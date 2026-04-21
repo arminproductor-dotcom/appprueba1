@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Definitiva: NotebookLM 2026</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .deck-container {
+            width: 90%;
+            max-width: 850px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        .slide {
+            display: none;
+            padding: 40px;
+            flex-grow: 1;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-top: 0;
+        }
+        p, li {
+            color: #4a5568;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .highlight {
+            background-color: #d6eaf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .controls {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        button {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+        .counter {
+            color: #718096;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="deck-container">
+    <!-- Diapositiva 1 -->
+    <div class="slide active" id="slide-0">
+        <h2>1. ¿Qué es realmente NotebookLM?</h2>
+        <p>No es un simple chatbot al que se le suben archivos, sino un verdadero <span class="highlight">conversor de conocimiento</span>.</p>
+        <ul>
+            <li><strong>Respuestas controladas y verificables:</strong> A diferencia de la IA general, trabaja <strong>únicamente con la información (contexto) que tú le das</strong>, evitando que invente datos.</li>
+            <li><strong>Trazabilidad total:</strong> Cada vez que te responde, incluye citas directas a la fuente exacta, permitiéndote comprobar de dónde sacó la información.</li>
+            <li>En lugar de depender de lo que la IA "sabe", dependes de la calidad de tus propios documentos, vídeos, audios y enlaces.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 2 -->
+    <div class="slide" id="slide-1">
+        <h2>2. La Anatomía del Espacio de Trabajo</h2>
+        <p>Para aprovechar todo el potencial, debes entender que la herramienta se divide en tres bloques fundamentales:</p>
+        <ul>
+            <li><strong>La Izquierda (Fuentes):</strong> El corazón del sistema. Aquí subes PDFs, enlaces, audios, vídeos de YouTube y archivos de Drive. Si no hay buenas fuentes aquí, el resto no sirve.</li>
+            <li><strong>El Centro (Chat):</strong> El lugar para interactuar. Puedes pedir resúmenes, explicaciones o comparar datos entre las fuentes. Es recomendable <strong>configurar un prompt inicial</strong> para darle a la IA un objetivo claro.</li>
+            <li><strong>La Derecha (El Estudio):</strong> El motor de entregables. Aquí es donde transformas la información en formatos útiles como presentaciones, mapas o informes.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 3 -->
+    <div class="slide" id="slide-2">
+        <h2>3. Validación de las Fuentes</h2>
+        <p>Dado que la IA basa sus respuestas en tus archivos, es crucial garantizar su calidad. Antes de trabajar, se recomienda usar <span class="highlight">3 prompts estratégicos</span>:</p>
+        <ul>
+            <li><strong>Detectar Contradicciones:</strong> Pídele que analice si hay afirmaciones contradictorias entre los documentos que subiste.</li>
+            <li><strong>Identificar Vacíos:</strong> Pregúntale qué temas importantes están poco cubiertos o no aparecen en las fuentes.</li>
+            <li><strong>Descubrir Sesgos:</strong> Solicita que te indique qué puntos de vista alternativos o contrarios no están representados para tener una visión objetiva.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 4 -->
+    <div class="slide" id="slide-3">
+        <h2>4. Entregables Top (Nivel 1 del Estudio)</h2>
+        <p>Estas son las funciones más potentes para convertir datos brutos en material práctico:</p>
+        <ul>
+            <li><strong>Informes Estructurados:</strong> Convierte tus fuentes en resúmenes organizados por bloques (ej. guías de estudio, reportes estratégicos o diccionarios de conceptos) en segundos.</li>
+            <li><strong>Presentaciones Visuales:</strong> Crea diapositivas limpias y estructuradas. <strong>Ahora puedes pedirle ajustes con lenguaje natural</strong> (cambiar estilo, añadir puntos) y exportarlas.</li>
+            <li><strong>Infografías:</strong> Genera piezas visuales didácticas ideales para compartir. Además, <strong>puedes subir tu propia guía de estilo</strong> (colores/tipografía) para que la respete.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 5 -->
+    <div class="slide" id="slide-4">
+        <h2>5. Herramientas Útiles (Niveles 2 y 3)</h2>
+        <p>Funciones complementarias ideales para organizar el aprendizaje o consumir información rápido:</p>
+        <ul>
+            <li><strong>Mapas Mentales (Interactivos):</strong> Excelente para ver de un vistazo toda la estructura de la información y abrir chats dedicados a un subtema.</li>
+            <li><strong>Estudio y Repaso:</strong> Generación automática de <span class="highlight">Cuestionarios</span> tipo examen y <span class="highlight">Tarjetas Didácticas (Flashcards)</span> para memorizar conceptos.</li>
+            <li><strong>Audio y Vídeo:</strong> Crea "podcasts" donde dos voces debaten sobre tus documentos, o resúmenes en vídeo con diapositivas locutadas para consumir mientras haces otra cosa.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 6 -->
+    <div class="slide" id="slide-5">
+        <h2>6. Uso Avanzado: Integración con Gemini</h2>
+        <p>El siguiente nivel es conectar NotebookLM directamente con el ecosistema de IA general:</p>
+        <ul>
+            <li>Puedes llevar tu cuaderno lleno de fuentes directamente a un chat de Gemini para mantener el contexto.</li>
+            <li><strong>Creación de "Gemas":</strong> Te permite crear <strong>asistentes personalizados</strong> (similares a los GPTs) que basen su conocimiento enteramente en tu cuaderno de NotebookLM.</li>
+            <li>Esto te permite crear herramientas recurrentes (como un asistente de estudio o de negocios) que reutilizan el contexto, sin necesidad de empezar de cero cada vez.</li>
+        </ul>
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="controls">
+        <button id="prevBtn" onclick="cambiarSlide(-1)" disabled>&#8592; Anterior</button>
+        <span class="counter"><span id="currentNum">1</span> / 6</span>
+        <button id="nextBtn" onclick="cambiarSlide(1)">Siguiente &#8594;</button>
+    </div>
+</div>
+
+<script>
+    let slideActual = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    function cambiarSlide(direccion) {
+        slides[slideActual].classList.remove('active');
+        slideActual += direccion;
+        
+        // Límites de seguridad
+        if (slideActual < 0) slideActual = 0;
+        if (slideActual >= totalSlides) slideActual = totalSlides - 1;
+        
+        slides[slideActual].classList.add('active');
+        
+        // Actualizar botones y contador
+        document.getElementById('prevBtn').disabled = (slideActual === 0);
+        document.getElementById('nextBtn').disabled = (slideActual === totalSlides - 1);
+        document.getElementById('currentNum').innerText = slideActual + 1;
+    }
+</script>
+
+</body>
+</html>
